@@ -26,7 +26,6 @@ def menu ():
 
 def create():
     print("Create")
-    print("Create")
 
 def read():
     print("Read")
