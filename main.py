@@ -1,40 +1,26 @@
-def menu ():
-    print(
-        " 1: Create \n 2: Read \n 3: Update \n 4: Delete"
-    )
-
-    input1 = input("type number here:")
-    try:
-
-        input_1= int(input1)
-        if input_1 == 1:
-            create()
-        elif input_1==2:
-            read()
-        elif input_1==3:
-            update()
-        elif input_1==4:
-            delete()
-        else:
-            print("Error")
-
-    except:
-        print("Invalid value")
-        menu()
-              
+import streamlit as st
 
 
-def create():
-    print("Create")
+st.title("Contact Form")
 
-def read():
-    print("Read")
+# Create the form
+with st.form("contact_form", clear_on_submit=True):
+    name = st.text_input("Name")
+    email = st.text_input("Email")
+    contact_no = st.text_input("Contact No")
+    
+    # Every form must have a submit button
+    submitted = st.form_submit_button("Submit")
 
-def update():
-    print("Update")
-
-def delete():
-
-    print("Delete")
-
-menu()
+# Handle form submission
+if submitted:
+    if name and email and contact_no:
+        contact_details = {
+            "name": name,
+            "email": email,
+            "contact_no": contact_no
+        }
+        st.success("Contact saved!")
+        st.write(contact_details)
+    else:
+        st.warning("Please fill in all fields.")
